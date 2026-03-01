@@ -1,0 +1,19 @@
+---
+import LandingPageCopy from '../content/pages/landing-page-copy.mdx';
+import PageLayout from '../layouts/PageLayout.astro';
+---
+
+<PageLayout>
+  <LandingPageCopy />
+</PageLayout>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('subscribed') === '1') {
+    const banner = document.createElement('div');
+    banner.className = 'fixed left-1/2 top-4 z-50 -translate-x-1/2 rounded-lg border border-success/30 bg-success/10 px-4 py-2 text-sm font-medium text-text';
+    banner.textContent = 'Danke, du bist jetzt für die Videoserie eingetragen.';
+    document.body.appendChild(banner);
+    setTimeout(() => banner.remove(), 4500);
+  }
+</script>

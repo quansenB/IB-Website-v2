@@ -1,0 +1,42 @@
+---
+type InputType =
+  | 'text'
+  | 'email'
+  | 'password'
+  | 'search'
+  | 'tel'
+  | 'url'
+  | 'number'
+  | 'date'
+  | 'time'
+  | 'datetime-local'
+  | 'month'
+  | 'week';
+
+interface Props {
+  type?: InputType;
+  placeholder?: string;
+  name: string;
+  required?: boolean;
+  class?: string;
+}
+
+const {
+  type = 'text',
+  placeholder,
+  name,
+  required = false,
+  class: className = '',
+} = Astro.props;
+---
+
+<input
+  type={type}
+  name={name}
+  placeholder={placeholder}
+  required={required}
+  class:list={[
+    'w-full rounded-lg border-[1.5px] border-border bg-surface px-4 py-3 text-sm text-text outline-none transition-colors placeholder:text-text-muted focus:border-primary focus:ring-3 focus:ring-primary/10',
+    className,
+  ]}
+/>

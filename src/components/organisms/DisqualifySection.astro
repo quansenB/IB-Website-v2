@@ -1,0 +1,56 @@
+---
+import Heading from '../atoms/Heading.astro';
+import Text from '../atoms/Text.astro';
+
+interface Props {
+  title?: string;
+  text?: string;
+  fitTitle?: string;
+  fit?: string[];
+  nofitTitle?: string;
+  nofit?: string[];
+}
+
+const {
+  title = 'Das hier ist nicht für jeden.',
+  text = 'Diese Videoserie ist für Coaches, die es ernst meinen. Die bereit sind, sich von dem Gedanken zu lösen, dass Posten und Hoffen eine Geschäftsstrategie ist. Die verstehen, dass ein professionelles Business auch eine professionelle Kundengewinnung braucht.',
+  fitTitle = 'Das ist für dich, wenn:',
+  fit = [
+    'Du ein Coaching-Business hast (oder aufbaust) und planbar Klienten gewinnen willst, statt dem Algorithmus hinterherzulaufen.',
+    'Du bereit bist, in dein Business zu investieren — Zeit, Energie und ja, auch Werbebudget.',
+    'Du ein skalierbares System willst, das unabhängig von deiner täglichen Präsenz auf Social Media funktioniert.',
+    'Du Bock hast, die Dinge richtig zu lernen, statt nach der nächsten Abkürzung zu suchen.',
+    'Du ein Business willst, das sich wie deins anfühlt — authentisch, mit Herz, aber mit klarer Struktur dahinter.',
+  ],
+  nofitTitle = 'Das ist nichts für dich, wenn:',
+  nofit = [
+    'Du nach einem "schnell reich werden"-Hack suchst. Das hier ist echtes Handwerk.',
+    'Du nicht bereit bist, Werbebudget in die Hand zu nehmen. Ads kosten Geld. Dafür bringen sie Planbarkeit.',
+    'Du alles genau so haben willst, wie es in der Vorlage steht, ohne eigenen Input. Die Vorlagen sind Startpunkte, keine Endprodukte.',
+    'Du glaubst, dass ein Funnel alleine reicht, ohne ein gutes Angebot dahinter. Technik verstärkt, was da ist — sie ersetzt es nicht.',
+  ],
+} = Astro.props;
+---
+
+<section class="py-16 md:py-20">
+  <div class="mx-auto w-full max-w-content px-4 md:px-6 lg:px-8">
+    <Heading level={2} size="h2" class="mb-3">{title}</Heading>
+    <Text class="mb-8 max-w-prose">
+      {text}
+    </Text>
+    <div class="grid gap-6 lg:grid-cols-2">
+      <article class="rounded-xl border border-border bg-surface p-6">
+        <Heading level={3} size="h3" class="mb-4">{fitTitle}</Heading>
+        <ul class="space-y-3 text-base text-text">
+          {fit.map((item) => <li>• {item}</li>)}
+        </ul>
+      </article>
+      <article class="rounded-xl border border-border bg-surface p-6">
+        <Heading level={3} size="h3" class="mb-4">{nofitTitle}</Heading>
+        <ul class="space-y-3 text-base text-text">
+          {nofit.map((item) => <li>• {item}</li>)}
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,15 @@
+---
+import SocialProofItem from '../molecules/SocialProofItem.astro';
+
+const items = [
+  { value: '7', label: 'Tage Fokus-Umsetzung' },
+  { value: '6 Jahre', label: 'Hands-on Erfahrung' },
+  { value: '1 System', label: 'Funnel + Ads kombiniert' },
+];
+---
+
+<section class="pb-12">
+  <div class="mx-auto grid w-full max-w-content gap-4 px-4 md:grid-cols-3 md:px-6 lg:px-8">
+    {items.map((item) => <SocialProofItem {...item} />)}
+  </div>
+</section>

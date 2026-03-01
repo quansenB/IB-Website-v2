@@ -1,0 +1,30 @@
+---
+import Button from '../atoms/Button.astro';
+import Text from '../atoms/Text.astro';
+---
+
+<div class="fixed bottom-4 left-1/2 z-20 hidden w-[calc(100%-2rem)] max-w-3xl -translate-x-1/2 rounded-xl border border-border bg-surface p-4 shadow-lg" data-cookie-consent>
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <Text size="small" muted>Diese Seite nutzt Cookies für Analyse und Conversion-Tracking.</Text>
+    <div class="flex gap-2">
+      <Button variant="secondary" size="sm" class="cookie-decline">Ablehnen</Button>
+      <Button variant="cta" size="sm" class="cookie-accept">Akzeptieren</Button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const key = 'ib-cookie-consent';
+  const root = document.querySelector('[data-cookie-consent]');
+  if (root && !localStorage.getItem(key)) root.classList.remove('hidden');
+
+  root?.querySelector('.cookie-accept')?.addEventListener('click', () => {
+    localStorage.setItem(key, 'accepted');
+    root.classList.add('hidden');
+  });
+
+  root?.querySelector('.cookie-decline')?.addEventListener('click', () => {
+    localStorage.setItem(key, 'declined');
+    root.classList.add('hidden');
+  });
+</script>

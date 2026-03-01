@@ -1,0 +1,37 @@
+---
+import Heading from '../atoms/Heading.astro';
+import Text from '../atoms/Text.astro';
+
+interface Props {
+  title?: string;
+  imagePlaceholder?: string;
+  paragraphs?: string[];
+}
+
+const {
+  title = 'Über mich',
+  imagePlaceholder = '[Hier dein Name und Foto]',
+  paragraphs = [
+    'In den letzten sechs Jahren hatte ich das Privileg, als Freelancer in die Ad-Accounts und Funnels von dutzenden Coaching-Businesses reinschauen zu dürfen. Ich habe gesehen, was funktioniert. Ich habe gesehen, was scheitert. Und ich habe dabei Muster erkannt, die sich immer wiederholen.',
+    'Was mich dabei am meisten fasziniert hat: Die erfolgreichen Coaches hatten nicht das größte Budget oder die cleversten Hacks. Sie hatten ein gutes Angebot, einen klaren Funnel und Anzeigen, die ehrlich waren. Simpel, mit Herz, authentisch.',
+    'Genau das will ich weitergeben. Kein aufgeblasenes Versprechen, kein Geheimwissen, das eigentlich keines ist. Sondern die Best Practices, die ich über Jahre gesammelt habe — so aufbereitet, dass du sie selbst umsetzen kannst.',
+    'Ich glaube daran, dass gute Coaches bessere Werkzeuge verdienen, um die Menschen zu erreichen, denen sie helfen können. Diese Videoserie ist mein Beitrag dazu.',
+  ],
+} = Astro.props;
+---
+
+<section id="about" class="py-16 md:py-20">
+  <div class="mx-auto grid w-full max-w-content gap-8 px-4 md:px-6 lg:grid-cols-12 lg:px-8">
+    <div class="lg:col-span-4">
+      <div class="flex h-64 items-center justify-center rounded-xl border border-border bg-surface-alt text-sm font-semibold text-text-muted">
+        {imagePlaceholder}
+      </div>
+    </div>
+    <div class="lg:col-span-8">
+      <Heading level={2} size="h2" class="mb-6">{title}</Heading>
+      <div class="space-y-6 max-w-prose">
+        {paragraphs.map((p) => <Text>{p}</Text>)}
+      </div>
+    </div>
+  </div>
+</section>

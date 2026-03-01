@@ -1,0 +1,59 @@
+---
+import Heading from '../atoms/Heading.astro';
+import ModuleCard from '../molecules/ModuleCard.astro';
+
+interface Props {
+  title?: string;
+  modules?: { day: string; title: string; text: string }[];
+}
+
+const {
+  title = 'Module (7-Tage-Videoserie)',
+  modules = [
+    {
+      day: 'Tag 1',
+      title: 'Warum die meisten Coaches Geld mit Ads verbrennen — und wie du es anders machst',
+      text: 'Die Philosophie hinter Anzeigen, die funktionieren. Warum Templates alleine nicht reichen. Was erfolgreiche Coaching-Funnels gemeinsam haben. Und warum dein Angebot der wichtigste Teil deines Funnels ist — nicht die Technik.',
+    },
+    {
+      day: 'Tag 2',
+      title: 'Dein erster Funnel — das Konzept',
+      text: 'Wie ein Funnel aufgebaut ist, der Besucher in Erstgespräche verwandelt. Welche Seiten du brauchst, welche du nicht brauchst. Und wie du das Ganze so gestaltest, dass es sich nach dir anfühlt, ohne die Conversion zu opfern.',
+    },
+    {
+      day: 'Tag 3',
+      title: 'Copywriting für Coaches — Texte, die ansprechen statt abschrecken',
+      text: 'Was auf deiner Landing Page stehen muss, damit die richtigen Menschen "Ja" sagen. Wie du über Schmerz und Transformation schreibst, ohne manipulativ zu klingen. Und warum Authentizität dein stärkster Conversion-Hebel ist.',
+    },
+    {
+      day: 'Tag 4',
+      title: 'Das technische Setup — Tracking, Pixel & Co.',
+      text: 'Schritt-für-Schritt-Walkthrough: Facebook Pixel installieren, Conversion Tracking einrichten, Events definieren. Kein Vorwissen nötig. Am Ende dieses Tages weißt du genau, welche Daten du brauchst und wie du sie bekommst.',
+    },
+    {
+      day: 'Tag 5',
+      title: 'Deine erste Kampagne — Struktur, Targeting, Budget',
+      text: 'Welche Kampagnentypen es gibt und welcher für deinen Start richtig ist. Wie du deine Zielgruppe definierst, ohne zu breit oder zu eng zu werden. Und wie viel Budget du realistisch einplanen solltest.',
+    },
+    {
+      day: 'Tag 6',
+      title: 'Anzeigen, die auffallen — Creative & Ad Copy',
+      text: 'Was eine Anzeige braucht, damit sie im Feed nicht untergeht. Wie du Creatives erstellst, die zu deiner Marke passen. Und die Vorlagen, mit denen du sofort loslegen kannst — angepasst auf dich.',
+    },
+    {
+      day: 'Tag 7',
+      title: 'Launch, Auswertung und nächste Schritte',
+      text: 'Wie du deine Kampagne live schaltest und die ersten Daten liest. Was gute Zahlen sind und wann du optimieren solltest. Und wie der Weg von hier weitergeht, wenn dein Funnel läuft.',
+    },
+  ],
+} = Astro.props;
+---
+
+<section id="module" class="bg-surface py-16 md:py-20">
+  <div class="mx-auto w-full max-w-content px-4 md:px-6 lg:px-8">
+    <Heading level={2} size="h2" class="mb-8">{title}</Heading>
+    <div class="grid gap-6 md:grid-cols-2">
+      {modules.map((module) => <ModuleCard {...module} />)}
+    </div>
+  </div>
+</section>

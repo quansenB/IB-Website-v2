@@ -1,0 +1,16 @@
+---
+import Heading from '../atoms/Heading.astro';
+import Text from '../atoms/Text.astro';
+
+interface Props {
+  value: string;
+  label: string;
+}
+
+const { value, label } = Astro.props;
+---
+
+<div class="rounded-xl border border-border bg-surface p-4 text-center">
+  <Heading level={3} size="h3" class="text-primary">{value}</Heading>
+  <Text size="small" muted>{label}</Text>
+</div>

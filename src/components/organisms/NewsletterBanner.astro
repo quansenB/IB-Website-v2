@@ -1,0 +1,29 @@
+---
+import Heading from '../atoms/Heading.astro';
+import Text from '../atoms/Text.astro';
+import InputGroup from '../molecules/InputGroup.astro';
+
+interface Props {
+  title?: string;
+  text?: string;
+  buttonLabel?: string;
+}
+
+const {
+  title = 'Kostenlose 7-Tage-Videoserie starten',
+  text = 'Trage dich ein und erhalte sofort Zugang zu allen 7 Modulen inklusive Vorlagen, Setup-Guides und klaren Schritt-für-Schritt-Anleitungen.',
+  buttonLabel = 'Jetzt kostenlos starten →',
+} = Astro.props;
+---
+
+<section id="newsletter" class="py-16 md:py-20">
+  <div class="mx-auto w-full max-w-content px-4 md:px-6 lg:px-8">
+    <div class="rounded-xl border border-border bg-surface-alt p-8">
+      <Heading level={2} size="h2" class="mb-3">{title}</Heading>
+      <Text class="mb-6 max-w-prose">
+        {text}
+      </Text>
+      <InputGroup buttonLabel={buttonLabel} />
+    </div>
+  </div>
+</section>

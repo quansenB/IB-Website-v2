@@ -1,0 +1,19 @@
+---
+interface Props {
+  size?: 'base' | 'small' | 'caption';
+  muted?: boolean;
+  class?: string;
+}
+
+const { size = 'base', muted = false, class: className = '' } = Astro.props;
+
+const sizes = {
+  base: 'text-base leading-[1.65] font-normal',
+  small: 'text-sm leading-[1.5] font-medium',
+  caption: 'text-xs leading-[1.4] font-medium tracking-wide',
+};
+---
+
+<p class:list={[sizes[size], muted ? 'text-text-muted' : 'text-text', className]}>
+  <slot />
+</p>

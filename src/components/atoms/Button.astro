@@ -1,0 +1,40 @@
+---
+interface Props {
+  variant: 'cta' | 'secondary' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
+  href?: string;
+  type?: 'button' | 'submit';
+  class?: string;
+}
+
+const { variant, size = 'md', href, type = 'button', class: className = '' } = Astro.props;
+
+const base =
+  'inline-flex items-center justify-center rounded-lg font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-primary/10';
+
+const variants = {
+  cta: 'bg-cta text-white shadow-cta hover:bg-cta-hover',
+  secondary: 'border-[1.5px] border-border bg-transparent text-text hover:bg-surface-alt',
+  ghost: 'bg-transparent font-medium text-primary hover:bg-primary/5',
+};
+
+const sizes = {
+  sm: 'px-4 py-2 text-sm',
+  md: 'px-7 py-3 text-[15px]',
+  lg: 'px-8 py-3.5 text-base',
+};
+
+const classes = `${base} ${variants[variant]} ${sizes[size]} ${className}`;
+---
+
+{
+  href ? (
+    <a href={href} class={classes}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class={classes}>
+      <slot />
+    </button>
+  )
+}

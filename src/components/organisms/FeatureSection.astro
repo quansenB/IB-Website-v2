@@ -1,0 +1,51 @@
+---
+import Button from '../atoms/Button.astro';
+import Heading from '../atoms/Heading.astro';
+import Text from '../atoms/Text.astro';
+
+interface Props {
+  title?: string;
+  features?: { title: string; text: string }[];
+  ctaLabel?: string;
+  ctaHref?: string;
+}
+
+const {
+  title = '3 Key Features',
+  features = [
+    {
+      title: 'Die Philosophie hinter Ads, die funktionieren',
+      text: 'Die meisten Coaches schalten Anzeigen, indem sie irgendein Template kopieren und hoffen, dass es klappt. Hier lernst du, warum bestimmte Anzeigen funktionieren und andere nicht. Wenn du das Prinzip verstehst, kannst du selbst entscheiden, was für dein Business und deine Zielgruppe richtig ist — statt blind Vorlagen zu kopieren, die für jemand anderen geschrieben wurden.',
+    },
+    {
+      title: 'Ein Funnel, der sich nach dir anfühlt',
+      text: 'Du bekommst ein bewährtes Funnel-Konzept, das in dutzenden Coaching-Businesses funktioniert hat. Aber du bekommst es als Framework mit klaren Leitplanken (die das Funktionieren sichern) und kreativem Freiraum (damit deine Stimme, deine Werte und dein Stil durchkommen). Das Ergebnis: Ein Funnel, der konvertiert UND sich authentisch anfühlt.',
+    },
+    {
+      title: 'Technik, die dich nicht ausbremst',
+      text: 'Tracking, Pixel, Kampagnenstruktur, Targeting — das klingt komplex, ist es aber nicht, wenn es jemand einmal richtig erklärt. Du bekommst Setup-Guides und Walkthroughs, die dich Schritt für Schritt durch das technische Setup führen. Kein Vorwissen nötig. Am Ende weißt du genau, was du tust und warum.',
+    },
+  ],
+  ctaLabel = 'Jetzt kostenlos starten →',
+  ctaHref = '#newsletter',
+} = Astro.props;
+---
+
+<section id="features" class="bg-surface py-16 md:py-20">
+  <div class="mx-auto w-full max-w-content px-4 md:px-6 lg:px-8">
+    <Heading level={2} size="h2" class="mb-8">{title}</Heading>
+    <div class="grid gap-6 lg:grid-cols-3">
+      {features.map((feature) => (
+        <article class="rounded-xl border border-border p-6">
+          <Heading level={3} size="h3" class="mb-3">{feature.title}</Heading>
+          <Text>{feature.text}</Text>
+        </article>
+      ))}
+    </div>
+    {ctaLabel && (
+      <div class="mt-8">
+        <Button href={ctaHref} variant="cta">{ctaLabel}</Button>
+      </div>
+    )}
+  </div>
+</section>

@@ -1,0 +1,20 @@
+---
+const links = [
+  { href: '#features', label: 'Features' },
+  { href: '#module', label: 'Module' },
+  { href: '#testimonials', label: 'Testimonials' },
+  { href: '#about', label: 'Über mich' },
+];
+---
+
+<nav aria-label="Hauptnavigation">
+  <ul class="hidden items-center gap-6 md:flex">
+    {links.map((link) => (
+      <li>
+        <a href={link.href} class="text-sm font-medium text-text-muted transition-colors hover:text-primary">
+          {link.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

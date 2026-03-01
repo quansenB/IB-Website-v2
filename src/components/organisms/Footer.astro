@@ -1,0 +1,11 @@
+---
+import Logo from '../atoms/Logo.astro';
+import Text from '../atoms/Text.astro';
+---
+
+<footer class="border-t border-border bg-surface py-10">
+  <div class="mx-auto flex w-full max-w-content flex-col gap-4 px-4 md:flex-row md:items-center md:justify-between md:px-6 lg:px-8">
+    <Logo />
+    <Text size="small" muted>© {new Date().getFullYear()} IB Marketing. Alle Rechte vorbehalten.</Text>
+  </div>
+</footer>

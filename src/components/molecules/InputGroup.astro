@@ -1,0 +1,16 @@
+---
+import Button from '../atoms/Button.astro';
+import Input from '../atoms/Input.astro';
+
+interface Props {
+  action?: string;
+  buttonLabel?: string;
+}
+
+const { action = '/api/subscribe', buttonLabel = 'Jetzt kostenlos starten →' } = Astro.props;
+---
+
+<form action={action} method="post" class="flex w-full flex-col gap-3 sm:flex-row" data-subscribe-form>
+  <Input name="email" type="email" placeholder="Deine E-Mail-Adresse" required class="sm:max-w-sm" />
+  <Button type="submit" variant="cta">{buttonLabel}</Button>
+</form>

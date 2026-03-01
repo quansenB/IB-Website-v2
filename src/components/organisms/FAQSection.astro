@@ -1,0 +1,59 @@
+---
+import Heading from '../atoms/Heading.astro';
+import Text from '../atoms/Text.astro';
+
+interface Props {
+  title?: string;
+  faqs?: { question: string; answer: string }[];
+}
+
+const {
+  title = 'FAQ',
+  faqs = [
+    {
+      question: 'Ich habe noch nie Werbeanzeigen geschaltet. Kann ich trotzdem teilnehmen?',
+      answer: 'Ja, genau dafür ist die Serie gemacht. Wir starten bei Null. Am Ende von Tag 7 hast du das Wissen, um deine erste Kampagne aufzusetzen.',
+    },
+    {
+      question: 'Wie viel Werbebudget brauche ich?',
+      answer: 'Für den Start empfehle ich 10–20 € pro Tag. Damit kannst du erste Daten sammeln und testen, was funktioniert. Du musst nicht mit Tausenden starten.',
+    },
+    {
+      question: 'Funktioniert das auch für meinen Coaching-Bereich?',
+      answer: 'Die Prinzipien funktionieren für jede Art von Coaching — ob Health, Business, Life oder Beziehung. Die Vorlagen passen du auf dein Thema und deine Zielgruppe an.',
+    },
+    {
+      question: 'Ich habe wenig Zeit. Wie viel muss ich investieren?',
+      answer: 'Jedes Video ist ca. 15–25 Minuten lang. Du brauchst also pro Tag weniger als 30 Minuten. Das Setup danach braucht mehr Zeit, aber das machst du in deinem Tempo.',
+    },
+    {
+      question: 'Was ist, wenn Ads für mich nicht funktionieren?',
+      answer: 'Ads sind kein Zaubertrick. Sie verstärken, was da ist. Wenn du ein gutes Angebot hast und die richtigen Menschen ansprichst, funktionieren sie. Wenn nicht, zeigen dir die Daten genau, was du anpassen musst. Das ist der Vorteil gegenüber organischem Content: Du bekommst klare Zahlen.',
+    },
+    {
+      question: 'Brauche ich technisches Vorwissen?',
+      answer: 'Nein. Tag 4 ist komplett dem technischen Setup gewidmet. Alles wird Schritt für Schritt erklärt. Wenn du ein Smartphone bedienen kannst, kannst du auch einen Pixel installieren.',
+    },
+    {
+      question: 'Ist die Videoserie wirklich kostenlos?',
+      answer: 'Ja. Kein versteckter Haken. Ich biete danach ein vertiefendes Programm an, aber die Videoserie steht für sich und liefert echten Wert. Du kannst damit loslegen, ohne einen Cent zu zahlen.',
+    },
+  ],
+} = Astro.props;
+---
+
+<section id="faq" class="py-16 md:py-20">
+  <div class="mx-auto w-full max-w-content px-4 md:px-6 lg:px-8">
+    <Heading level={2} size="h2" class="mb-8">{title}</Heading>
+    <div class="space-y-6 max-w-3xl">
+      {faqs.map((faq) => (
+        <div class="rounded-xl border border-border bg-surface p-6">
+          <Heading level={3} size="h3" class="mb-2 font-semibold">
+            {faq.question}
+          </Heading>
+          <Text>{faq.answer}</Text>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,41 @@
+---
+import Heading from '../atoms/Heading.astro';
+import Text from '../atoms/Text.astro';
+
+interface Props {
+  title?: string;
+  bonuses?: { title: string; text: string }[];
+}
+
+const {
+  title = 'Boni',
+  bonuses = [
+    {
+      title: 'Bonus 1 — Funnel-Vorlagen-Paket',
+      text: 'Fertige Seitenstrukturen für die gängigsten Coaching-Funnels: Erstgespräch-Funnel, Webinar-Funnel, Videoserie-Funnel. Jede Vorlage kommt mit Textbausteinen und Platzhaltern, die du auf dein Angebot anpasst. Du startest nicht bei Null, sondern bei 70 %.',
+    },
+    {
+      title: 'Bonus 2 — Ad Copy Swipe File',
+      text: 'Eine Sammlung von Anzeigentexten und Hooks, die in echten Coaching-Businesses funktioniert haben. Sortiert nach Kampagnenziel (Leads, Webinar-Anmeldungen, Erstgespräche). Keine Copy-Paste-Texte, sondern Strukturen, die du mit deiner Stimme füllst.',
+    },
+    {
+      title: 'Bonus 3 — Technik-Checkliste & Setup-Guide',
+      text: 'Eine Schritt-für-Schritt-Checkliste für das gesamte technische Setup: Pixel-Installation, Event-Konfiguration, Funnel-Verknüpfung, E-Mail-Automation. Zum Abhaken. Damit du nichts vergisst und nicht bei YouTube nach Tutorials suchen musst.',
+    },
+  ],
+} = Astro.props;
+---
+
+<section class="bg-surface py-16 md:py-20">
+  <div class="mx-auto w-full max-w-content px-4 md:px-6 lg:px-8">
+    <Heading level={2} size="h2" class="mb-8">{title}</Heading>
+    <div class="grid gap-6 lg:grid-cols-3">
+      {bonuses.map((bonus) => (
+        <article class="rounded-xl border border-border p-6">
+          <Heading level={3} size="h3" class="mb-3">{bonus.title}</Heading>
+          <Text>{bonus.text}</Text>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

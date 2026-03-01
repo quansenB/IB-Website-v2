@@ -1,0 +1,13 @@
+---
+import Button from '../atoms/Button.astro';
+import Logo from '../atoms/Logo.astro';
+import NavLinks from '../molecules/NavLinks.astro';
+---
+
+<header class="sticky top-0 z-10 border-b border-border-subtle bg-surface/95 backdrop-blur">
+  <div class="mx-auto flex w-full max-w-content items-center justify-between px-4 py-4 md:px-6 lg:px-8">
+    <Logo />
+    <NavLinks />
+    <Button href="#start" variant="cta" size="sm" class="hidden md:inline-flex">Jetzt kostenlos starten →</Button>
+  </div>
+</header>
