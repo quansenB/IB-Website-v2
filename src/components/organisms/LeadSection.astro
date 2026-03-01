@@ -1,6 +1,6 @@
 ---
-import Heading from '../atoms/Heading.astro';
-import Text from '../atoms/Text.astro';
+import Heading from "../atoms/Heading.astro";
+import Text from "../atoms/Text.astro";
 
 interface Props {
   title?: string;
@@ -8,16 +8,7 @@ interface Props {
   highlightedText?: string;
 }
 
-const {
-  title = 'Vom Content-Grind zur planbaren Kundengewinnung',
-  paragraphs = [
-    'Du postest regelmäßig auf Instagram, schreibst DMs, machst Stories, versuchst den Algorithmus zu verstehen — und trotzdem ist jeder Monat ein Glücksspiel. Mal kommen Anfragen, mal nicht. Du investierst Stunden in Content, der nach 24 Stunden vergessen ist, und fragst dich, ob das wirklich der Weg ist, wie ein professionelles Coaching-Business funktionieren soll.',
-    'Vielleicht hast du schon mal über Werbeanzeigen nachgedacht. Aber dann kommen die Fragen: Was, wenn ich Geld verbrenne? Wo fange ich überhaupt an? Wie funktioniert dieses Tracking? Und was zum Teufel ist ein Funnel, der wirklich konvertiert? Also bleibst du beim Content-Grind — nicht weil du daran glaubst, sondern weil du nichts anderes kennst.',
-    'In dieser 7-tägigen Videoserie nehme ich dich mit hinter die Kulissen von dem, was in echten Coaching-Businesses funktioniert. Kein aufgeblasenes Marketing-Gerede, sondern klare Schritte: Wie du deinen ersten Funnel aufbaust, der Besucher in Gespräche verwandelt. Wie du Anzeigen schaltest, die die richtigen Menschen ansprechen, ohne dein Budget zu verbrennen. Und wie du das technische Setup so aufsetzt, dass du weißt, was funktioniert und was nicht.',
-    'Du bekommst Vorlagen, die du auf dich und deine Marke anpassen kannst — keine generischen Templates, in denen du dich nicht wiederfindest. Du verstehst die Philosophie hinter erfolgreichen Anzeigen, nicht nur die Mechanik. Und am Ende der 7 Tage hast du einen konkreten Plan, den du umsetzen kannst.',
-  ],
-  highlightedText = 'Es gibt einen Weg von "Ich hoffe, dass diese Woche jemand schreibt" zu "Ich weiß genau, wie viele Anfragen diese Woche reinkommen" — und dieser Weg ist kürzer, als du denkst.',
-} = Astro.props;
+const { title, paragraphs = [], highlightedText } = Astro.props;
 ---
 
 <section class="bg-surface py-16 md:py-20">
@@ -25,11 +16,11 @@ const {
     <Heading level={2} size="h2" class="mb-6 max-w-3xl">{title}</Heading>
     <div class="space-y-6 max-w-prose">
       {paragraphs.slice(0, 2).map((p) => <Text>{p}</Text>)}
-      {highlightedText && (
-        <Text class="font-medium text-primary">
-          {highlightedText}
-        </Text>
-      )}
+      {
+        highlightedText && (
+          <Text class="font-medium text-primary">{highlightedText}</Text>
+        )
+      }
       {paragraphs.slice(2).map((p) => <Text>{p}</Text>)}
     </div>
   </div>

@@ -1,48 +1,29 @@
 ---
-import Heading from '../atoms/Heading.astro';
-import Text from '../atoms/Text.astro';
-import TestimonialCard from '../molecules/TestimonialCard.astro';
+import Heading from "../atoms/Heading.astro";
+import Text from "../atoms/Text.astro";
+import TestimonialCard from "../molecules/TestimonialCard.astro";
 
 interface Props {
-  title?: string;
-  testimonials?: { quote: string; author: string }[];
-  note?: string;
+    title?: string;
+    testimonials?: { quote: string; author: string }[];
+    note?: string;
 }
 
-const {
-  title = 'Testimonials',
-  testimonials = [
-    {
-      quote: 'Ich hatte richtig Angst vor Ads. Nach der Serie hab ich meine erste Kampagne aufgesetzt und direkt in der ersten Woche drei Erstgespräche bekommen.',
-      author: '[Name], [Coaching-Bereich]',
-    },
-    {
-      quote: 'Endlich jemand, der das Technische so erklärt, dass ich es wirklich verstehe. Kein Fachchinesisch, sondern klare Schritte.',
-      author: '[Name], [Coaching-Bereich]',
-    },
-    {
-      quote: 'Die Vorlagen waren Gold wert. Aber das Beste war, dass ich sie auf mich anpassen konnte. Mein Funnel fühlt sich an wie ich, nicht wie ein Template.',
-      author: '[Name], [Coaching-Bereich]',
-    },
-    {
-      quote: 'Ich hab vorher locker 20 Stunden pro Woche mit Content und DMs verbracht. Jetzt läuft mein Funnel und ich hab wieder Zeit für das, was ich eigentlich mache: Coachen.',
-      author: '[Name], [Coaching-Bereich]',
-    },
-  ],
-  note = 'Hinweis: Am besten als Screenshots von echten Nachrichten. Wirkt deutlich glaubwürdiger als formatierter Text.',
-} = Astro.props;
+const { title = "Testimonials", testimonials = [], note } = Astro.props;
 ---
 
 <section id="testimonials" class="py-16 md:py-20">
-  <div class="mx-auto w-full max-w-content px-4 md:px-6 lg:px-8">
-    <Heading level={2} size="h2" class="mb-8">{title}</Heading>
-    <div class="grid gap-6 md:grid-cols-2">
-      {testimonials.map((item) => <TestimonialCard {...item} />)}
+    <div class="mx-auto w-full max-w-content px-4 md:px-6 lg:px-8">
+        <Heading level={2} size="h2" class="mb-8">{title}</Heading>
+        <div class="grid gap-6 md:grid-cols-2">
+            {testimonials.map((item) => <TestimonialCard {...item} />)}
+        </div>
+        {
+            note && (
+                <Text size="small" muted class="mt-6">
+                    {note}
+                </Text>
+            )
+        }
     </div>
-    {note && (
-      <Text size="small" muted class="mt-6">
-        {note}
-      </Text>
-    )}
-  </div>
 </section>

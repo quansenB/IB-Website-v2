@@ -1,8 +1,8 @@
 ---
-import Badge from '../atoms/Badge.astro';
-import Button from '../atoms/Button.astro';
-import Heading from '../atoms/Heading.astro';
-import Text from '../atoms/Text.astro';
+import Badge from "../atoms/Badge.astro";
+import Button from "../atoms/Button.astro";
+import Heading from "../atoms/Heading.astro";
+import Text from "../atoms/Text.astro";
 
 interface Props {
   eyebrow?: string;
@@ -18,24 +18,30 @@ interface Props {
 }
 
 const {
-  eyebrow = 'Kostenlose 7-Tage-Videoserie für Coaches',
-  title = 'Schluss mit Content-Hamsterrad. Lerne, wie du mit Ads und einem simplen Funnel planbar Klienten gewinnst.',
-  text = 'In 7 Tagen hast du das Wissen, den Plan und die Vorlagen, um deinen ersten profitablen Funnel aufzusetzen — auch wenn du noch nie eine Anzeige geschaltet hast.',
-  ctaLabel = 'Jetzt kostenlos starten →',
-  ctaHref = '#newsletter',
-  secondaryLabel = 'Module ansehen',
-  secondaryHref = '#module',
-  formatTitle = 'Format',
-  formatDetails = ['7-Tage-Videoserie', 'Funnel Building & Paid Ads für Coaches'],
-  version = 'Draft 1 · Februar 2026',
+  eyebrow,
+  title,
+  text,
+  ctaLabel,
+  ctaHref = "#newsletter",
+  secondaryLabel,
+  secondaryHref = "#module",
+  formatTitle = "Format",
+  formatDetails = [],
+  version,
 } = Astro.props;
 ---
 
 <section id="top" class="py-16 md:py-20 lg:py-24">
-  <div class="mx-auto grid w-full max-w-content gap-8 px-4 md:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
+  <div
+    class="mx-auto grid w-full max-w-content gap-8 px-4 md:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8"
+  >
     <div class="lg:col-span-8">
       {eyebrow && <Badge class="mb-4">{eyebrow}</Badge>}
-      <Heading level={1} size="display" class="mb-6 max-w-4xl text-[42px] md:text-5xl">
+      <Heading
+        level={1}
+        size="display"
+        class="mb-6 max-w-4xl text-[42px] md:text-5xl"
+      >
         {title}
       </Heading>
       <Text class="mb-8 max-w-prose">
@@ -43,12 +49,22 @@ const {
       </Text>
       <div class="flex flex-wrap items-center gap-3" id="start">
         <Button href={ctaHref} variant="cta">{ctaLabel}</Button>
-        <Button href={secondaryHref} variant="secondary">{secondaryLabel}</Button>
+        <Button href={secondaryHref} variant="secondary"
+          >{secondaryLabel}</Button
+        >
       </div>
     </div>
-    <aside class="rounded-xl border border-border bg-surface-alt p-6 lg:col-span-4">
+    <aside
+      class="rounded-xl border border-border bg-surface-alt p-6 lg:col-span-4"
+    >
       <Heading level={2} size="h3" class="mb-3">{formatTitle}</Heading>
-      {formatDetails.map((detail) => <Text size="small" class="mb-2">{detail}</Text>)}
+      {
+        formatDetails.map((detail) => (
+          <Text size="small" class="mb-2">
+            {detail}
+          </Text>
+        ))
+      }
       <Text size="small" muted>{version}</Text>
     </aside>
   </div>
